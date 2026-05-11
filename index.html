@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colorway Casino</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09111f;
+      --panel: rgba(10, 17, 31, 0.82);
+      --panel-2: rgba(17, 26, 47, 0.92);
+      --line: rgba(255,255,255,0.09);
+      --text: #f5f7fb;
+      --muted: #97a6c6;
+      --accent: #ffd166;
+      --shadow: 0 24px 60px rgba(0,0,0,0.45);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --system-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --display: Georgia, "Times New Roman", serif;
+      --body-font: var(--system-ui);
+      --mono: "SFMono-Regular", ui-monospace, Menlo, monospace;
+      --c1: #ff8fab;
+      --c2: #fb6f92;
+      --c3: #ffc6ff;
+      --c4: #cdb4db;
+      --c5: #a2d2ff;
+      --ink: #fff8f4;
+      --surface: #0f1628;
+      --glow: rgba(255, 209, 102, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--body-font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 209, 102, 0.16), transparent 22%),
+        radial-gradient(circle at 80% 0%, rgba(108, 92, 231, 0.22), transparent 28%),
+        radial-gradient(circle at 50% 100%, rgba(0, 209, 178, 0.16), transparent 24%),
+        linear-gradient(160deg, #050914 0%, #09111f 45%, #0d1730 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(circle at center, black 42%, transparent 92%);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .shell {
+      width: min(1240px, calc(100% - 24px));
+      margin: 18px auto 56px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius-xl);
+    }
+
+    .hero {
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.08), transparent 28%),
+        linear-gradient(135deg, rgba(255, 209, 102, 0.14), rgba(255,255,255,0.02) 40%, rgba(81, 94, 255, 0.12));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(2.4rem, 7vw, 5.4rem);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 10ch;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .hero-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .mini-stats, .controls, .reels, .details-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mini-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .preview-card {
+      min-height: 360px;
+      padding: 20px;
+      border-radius: 30px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.12), transparent 26%),
+        linear-gradient(145deg, var(--c1), var(--c3) 28%, var(--c5) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .preview-card::before,
+    .preview-card::after {
+      content: "";
+      position: absolute;
+      inset: auto auto 12% -10%;
+      width: 60%;
+      aspect-ratio: 1;
+      background: radial-gradient(circle, rgba(255,255,255,0.3), transparent 62%);
+      filter: blur(18px);
+      opacity: 0.32;
+      z-index: -1;
+    }
+
+    .preview-card::after {
+      inset: -18% -10% auto auto;
+      background: conic-gradient(from 120deg, rgba(255,255,255,0.22), transparent, rgba(255,255,255,0.18));
+      filter: blur(8px);
+      opacity: 0.55;
+    }
+
+    .brand-chip-row,
+    .toolbar,
+    .palette-grid,
+    .history-list,
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(10,17,31,0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .brand-stage {
+      display: grid;
+      gap: 14px;
+    }
+
+    .brand-kicker {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: clamp(2.4rem, 7vw, 4.8rem);
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      max-width: 9ch;
+      text-wrap: balance;
+    }
+
+    .brand-tagline {
+      font-size: clamp(1rem, 2.8vw, 1.35rem);
+      line-height: 1.35;
+      max-width: 22ch;
+    }
+
+    .preview-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meta-box {
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(10,17,31,0.16);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .meta-box strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      opacity: 0.75;
+    }
+
+    .slot-board {
+      padding: 18px;
+      background: rgba(5, 9, 20, 0.54);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 26px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .toolbar button,
+    .reel button,
+    .ghost-link {
+      border: 0;
+      border-radius: 14px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+    }
+
+    .toolbar button {
+      padding: 14px 18px;
+      font-weight: 700;
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.95), rgba(255, 154, 60, 0.95));
+      color: #09111f;
+      box-shadow: 0 18px 34px rgba(255, 154, 60, 0.24);
+    }
+
+    .toolbar button.secondary {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      box-shadow: none;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .toolbar button:hover,
+    .reel button:hover,
+    .ghost-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .toolbar {
+      justify-content: flex-start;
+    }
+
+    .controls {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .reels {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .reel {
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      min-height: 230px;
+    }
+
+    .reel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .reel-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .lock {
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 12px;
+      min-width: 76px;
+    }
+
+    .lock.active {
+      background: rgba(255, 209, 102, 0.16);
+      color: var(--accent);
+      border-color: rgba(255, 209, 102, 0.4);
+    }
+
+    .reel-window {
+      position: relative;
+      min-height: 108px;
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      display: grid;
+      place-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .reel-window::before,
+    .reel-window::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 28px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .reel-window::before {
+      top: 0;
+      background: linear-gradient(180deg, rgba(9,17,31,0.95), transparent);
+    }
+
+    .reel-window::after {
+      bottom: 0;
+      background: linear-gradient(0deg, rgba(9,17,31,0.95), transparent);
+    }
+
+    .reel-value {
+      font-size: 1.12rem;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      transform: translateY(0);
+      transition: transform 220ms ease, opacity 220ms ease;
+    }
+
+    .reel-value.spinning {
+      animation: flicker 140ms linear infinite;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateY(-4px); opacity: 0.45; }
+      50% { transform: translateY(4px); opacity: 1; }
+      100% { transform: translateY(-4px); opacity: 0.45; }
+    }
+
+    .reel-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .details-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .detail-card {
+      padding: 18px;
+      border-radius: 24px;
+      background: var(--panel-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      min-height: 100%;
+    }
+
+    .detail-card h2 {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      letter-spacing: -0.03em;
+    }
+
+    .palette-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .swatch {
+      display: grid;
+      gap: 8px;
+    }
+
+    .swatch-color {
+      height: 68px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+
+    .swatch code {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .type-demo {
+      display: grid;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 22px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .type-demo .headline {
+      font-family: var(--display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+    }
+
+    .type-demo .body {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .pattern-box {
+      min-height: 200px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.14), transparent 18%),
+        linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    }
+
+    .pattern-box::before,
+    .pattern-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.92;
+    }
+
+    .pattern-box::before {
+      background:
+        radial-gradient(circle at 50% 50%, transparent 0 24%, rgba(255,255,255,0.18) 25% 26%, transparent 27%),
+        repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,0.08) 18px 20px),
+        linear-gradient(45deg, var(--c1), transparent 40%),
+        linear-gradient(180deg, transparent, rgba(0,0,0,0.25));
+      mix-blend-mode: screen;
+    }
+
+    .pattern-box::after {
+      background:
+        radial-gradient(circle at 12% 18%, var(--c2), transparent 24%),
+        radial-gradient(circle at 82% 30%, var(--c5), transparent 20%),
+        radial-gradient(circle at 65% 82%, var(--c3), transparent 24%);
+      filter: blur(24px);
+      opacity: 0.72;
+    }
+
+    .script-list, .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .script-list li,
+    .history-pill {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .history-pill strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 0.96rem;
+    }
+
+    .code-panel {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(0,0,0,0.26);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #b9c8e6;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: all;
+    }
+
+    .footer-links {
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 0 2px;
+    }
+
+    .ghost-link {
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(24px);
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(5,9,20,0.92);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: 180ms ease;
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .controls,
+      .details-grid { grid-template-columns: 1fr; }
+      .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mini-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 14px, 100%); margin-top: 10px; }
+      .hero, .slot-board, .detail-card { padding: 16px; }
+      .reels, .palette-grid, .preview-meta, .mini-stats { grid-template-columns: 1fr; }
+      .toolbar { display: grid; grid-template-columns: 1fr 1fr; }
+      .toolbar button { width: 100%; }
+      .brand-name { max-width: none; }
+      .footer-links { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="panel hero">
+      <div class="eyebrow">🎰 Tonight's build · Brand concept slot machine</div>
+      <h1>Colorway Casino</h1>
+      <p>Pull the lever and get a fully-styled brand direction: market, mood, palette, typography, signature move, and a launch hook. It's half mood board, half strategy toy — and weirdly useful if you're sketching a real identity fast.</p>
+
+      <div class="mini-stats">
+        <div class="stat">
+          <div class="stat-label">Brand sector</div>
+          <div class="stat-value" id="stat-sector">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Palette</div>
+          <div class="stat-value" id="stat-palette">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Signature move</div>
+          <div class="stat-value" id="stat-signature">—</div>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="preview-card" id="preview-card">
+          <div class="brand-stage">
+            <div class="brand-chip-row">
+              <span class="brand-chip" id="chip-sector">Sector</span>
+              <span class="brand-chip" id="chip-vibe">Mood</span>
+              <span class="brand-chip" id="chip-energy">Energy</span>
+            </div>
+            <div class="brand-kicker" id="brand-kicker">Fresh jackpot</div>
+            <h2 class="brand-name" id="brand-name">Mirage Play</h2>
+            <div class="brand-tagline" id="brand-tagline">A heat-seeking identity system with enough swagger to print tomorrow.</div>
+          </div>
+          <div class="preview-meta">
+            <div class="meta-box">
+              <strong>Launch hook</strong>
+              <span id="preview-hook">Roll out with a pop-up moment that feels collectible.</span>
+            </div>
+            <div class="meta-box">
+              <strong>Hero treatment</strong>
+              <span id="preview-treatment">Stacked masthead + glowing edge linework</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slot-board">
+          <div class="toolbar">
+            <button id="spin-btn">Spin the floor</button>
+            <button id="surprise-btn" class="secondary">Lucky reset</button>
+            <button id="download-btn" class="secondary">Download board</button>
+            <button id="copy-btn" class="secondary">Copy CSS vars</button>
+          </div>
+          <div class="reels" id="reels"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="details-grid">
+      <article class="detail-card">
+        <h2>Palette payoff</h2>
+        <div id="palette-name" class="stat-value">—</div>
+        <div class="palette-grid" id="palette-grid"></div>
+      </article>
+
+      <article class="detail-card">
+        <h2>Type + voice</h2>
+        <div class="type-demo">
+          <div class="headline" id="type-headline">Design hits different at midnight.</div>
+          <div class="body" id="type-body">Use the generator to find an identity direction that feels specific enough to build on and weird enough to remember.</div>
+        </div>
+        <ul class="script-list" id="voice-list"></ul>
+      </article>
+
+      <article class="detail-card">
+        <h2>Signature surface</h2>
+        <div class="pattern-box" id="pattern-box"></div>
+        <div style="margin-top:14px" class="code-panel" id="css-panel"></div>
+      </article>
+    </section>
+
+    <section class="details-grid">
+      <article class="detail-card">
+        <h2>What to make</h2>
+        <ul class="script-list" id="deliverables-list"></ul>
+      </article>
+
+      <article class="detail-card">
+        <h2>Launch script</h2>
+        <ul class="script-list" id="launch-list"></ul>
+      </article>
+
+      <article class="detail-card">
+        <h2>Recent jackpots</h2>
+        <div class="history-list" id="history-list"></div>
+      </article>
+    </section>
+
+    <div class="footer-links">
+      <span>Built as a one-file overnight concept toy for Jake. Mobile-friendly, offline-friendly, no dependencies.</span>
+      <a class="ghost-link" href="#" id="save-brief-link">Save current brief to .txt</a>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    const reelsConfig = [
+      {
+        key: 'sector',
+        label: 'Sector',
+        noteKey: 'sectorNote',
+        values: [
+          { label: 'Boutique Motel', note: 'Lean into check-in moments, room keys, and retro hospitality rituals.' },
+          { label: 'Cocktail Bar', note: 'Design for menus, matchbooks, coasters, and a sign people photograph.' },
+          { label: 'Creative Studio', note: 'Needs a confident system that feels expensive before the pitch deck opens.' },
+          { label: 'Wellness Club', note: 'Balance ritual, softness, and enough edge to avoid beige spa energy.' },
+          { label: 'Apparel Capsule', note: 'Think labels, packaging tape, care tags, and launch-night drops.' },
+          { label: 'Coffee Brand', note: 'Should work on cups, bags, stamp cards, and merch without losing heat.' },
+          { label: 'Cannabis Lounge', note: 'Polished enough for hospitality, relaxed enough to feel inviting.' },
+          { label: 'Festival Pop-Up', note: 'Needs instant recognition from 20 feet away and after sunset.' },
+          { label: 'Skincare Line', note: 'The bottle and the bathroom shelf both need to sell the fantasy.' },
+          { label: 'Design Market', note: 'Own the booth, the tote bag, and the social promo carousel.' }
+        ]
+      },
+      {
+        key: 'vibe',
+        label: 'Mood',
+        noteKey: 'vibeNote',
+        values: [
+          { label: 'After-Hours Luxe', note: 'Glossy, cinematic, and a little dangerous.' },
+          { label: 'Poolside Modernism', note: 'Clean lines, daylight confidence, and sculptural restraint.' },
+          { label: 'Retro Future', note: 'Old-school optimism with enough chrome to feel new again.' },
+          { label: 'Soft Heat', note: 'Warm, intimate, and tactile instead of loud.' },
+          { label: 'Neon Mischief', note: 'Playful enough to flirt, sharp enough to sell.' },
+          { label: 'Ceremony Minimal', note: 'Calm, editorial, and designed to breathe.' },
+          { label: 'Velvet Rebellion', note: 'Dark romance with a refusal to behave.' },
+          { label: 'Electric Resort', note: 'Vacation energy dialed into a premium experience.' }
+        ]
+      },
+      {
+        key: 'palette',
+        label: 'Palette',
+        noteKey: 'paletteNote',
+        values: [
+          { label: 'Sunset Velvet', colors: ['#ff8fab','#fb6f92','#ffc6ff','#cdb4db','#a2d2ff'], ink: '#fff6f1', surface: '#161028', glow: 'rgba(255,143,171,0.38)' },
+          { label: 'Palm Chrome', colors: ['#b8f2e6','#aed9e0','#5e6472','#faf3dd','#ffa69e'], ink: '#f8fff8', surface: '#10262c', glow: 'rgba(184,242,230,0.34)' },
+          { label: 'Desert Apertif', colors: ['#e76f51','#f4a261','#e9c46a','#2a9d8f','#264653'], ink: '#fffaf2', surface: '#16181f', glow: 'rgba(244,162,97,0.34)' },
+          { label: 'Noir Mint', colors: ['#0f1020','#2d3142','#4f5d75','#bfc0c0','#7fffd4'], ink: '#effaf7', surface: '#090b12', glow: 'rgba(127,255,212,0.3)' },
+          { label: 'Ultraviolet Cabana', colors: ['#10002b','#3c096c','#7b2cbf','#c77dff','#e0aaff'], ink: '#f7efff', surface: '#12061d', glow: 'rgba(199,125,255,0.38)' },
+          { label: 'Matchbook Tropic', colors: ['#ffbe0b','#fb5607','#ff006e','#8338ec','#3a86ff'], ink: '#fff7ef', surface: '#180f19', glow: 'rgba(255,190,11,0.34)' },
+          { label: 'Dust + Digital', colors: ['#f4f1de','#e07a5f','#3d405b','#81b29a','#f2cc8f'], ink: '#fff9f0', surface: '#18171d', glow: 'rgba(242,204,143,0.28)' },
+          { label: 'Moonwater', colors: ['#d8f3dc','#95d5b2','#52b788','#40916c','#1b4332'], ink: '#f5fff9', surface: '#07150f', glow: 'rgba(149,213,178,0.33)' }
+        ]
+      },
+      {
+        key: 'type',
+        label: 'Type system',
+        noteKey: 'typeNote',
+        values: [
+          { label: 'Gallery Serif', heading: 'Georgia, Times, serif', body: 'Inter, system-ui, sans-serif', line: 'Big serif mastheads with quiet supporting copy.', voice: ['Lead with stacked headlines.', 'Let whitespace do some selling.', 'Use one loud phrase, then whisper the rest.'] },
+          { label: 'Swiss Casino', heading: 'Inter, system-ui, sans-serif', body: 'Inter, system-ui, sans-serif', line: 'Grid-forward sans with crisp labels and confident ratios.', voice: ['Use all-caps for utility text.', 'Keep captions blunt and clean.', 'Make every number look intentional.'] },
+          { label: 'Soft Script + Sans', heading: 'Brush Script MT, cursive', body: 'Inter, system-ui, sans-serif', line: 'A flirtatious script headline anchored by a modern body font.', voice: ['Keep the logo sensual, not sloppy.', 'Short tagline. Rich adjectives.', 'Use script once, never everywhere.'] },
+          { label: 'Mono Deluxe', heading: 'ui-monospace, Menlo, monospace', body: 'Inter, system-ui, sans-serif', line: 'Techy, ticket-like typography with upscale spacing.', voice: ['Turn specs into a design move.', 'Numbered editions feel collectible.', 'Make timestamps part of the aesthetic.'] },
+          { label: 'Resort Grotesk', heading: 'Arial Black, Arial, sans-serif', body: 'Trebuchet MS, sans-serif', line: 'Chunky resort signage meets flexible hospitality copy.', voice: ['Give the hero word real weight.', 'Use rounded shapes and breathing room.', 'Work in modular blocks for menus and signage.'] },
+          { label: 'Editorial Contrast', heading: 'Didot, Bodoni MT, serif', body: 'Helvetica Neue, Arial, sans-serif', line: 'Luxury contrast that wants foil, gloss, and a camera flash.', voice: ['Use tiny uppercase subheads.', 'Avoid clutter; let contrast feel expensive.', 'Keep product names short and legible.'] }
+        ]
+      },
+      {
+        key: 'signature',
+        label: 'Signature move',
+        noteKey: 'signatureNote',
+        values: [
+          { label: 'Foil-Edge Gradients', note: 'Use metallic edge fades and luminous outlines for depth.' },
+          { label: 'Oversized Monogram', note: 'Let one giant letter become the whole backdrop.' },
+          { label: 'Matchbook Icon Set', note: 'Tiny icons become merch, wayfinding, and social stickers.' },
+          { label: 'Ticket-Stub System', note: 'Build everything from modular info strips and perforated shapes.' },
+          { label: 'Mirrored Wordmark', note: 'Reflection and symmetry make the mark feel collectible.' },
+          { label: 'Satin Texture Field', note: 'Soft noise and cloth-like gradients add tactility without clutter.' },
+          { label: 'Postcard Stamp Frame', note: 'Border details make every graphic feel like a souvenir.' },
+          { label: 'Glowline Geometry', note: 'Thin neon geometry keeps the whole system coherent.' }
+        ]
+      },
+      {
+        key: 'energy',
+        label: 'Launch energy',
+        noteKey: 'energyNote',
+        values: [
+          { label: 'Invite-Only Drop', note: 'Make it feel scarce, quick, and worth screenshotting.' },
+          { label: 'Golden Hour Reveal', note: 'The first impression should happen in warm light.' },
+          { label: 'Midnight Preview', note: 'Build suspense and reward the night owls.' },
+          { label: 'Weekend Residency', note: 'Design for repeat sightings, not a one-night spike.' },
+          { label: 'Collectors Club', note: 'Limited editions and secret tiers create the story.' },
+          { label: 'Pool Deck Launch', note: 'Movement, reflections, and social-proof visuals matter most.' },
+          { label: 'Soft Opening Whisper', note: 'Subtle exclusivity beats loud hype.' },
+          { label: 'Showtime Spectacle', note: 'A big reveal needs a bold hero composition.' }
+        ]
+      }
+    ];
+
+    const wordBanks = {
+      prefixes: ['Mirage', 'Velvet', 'Palm', 'Lucky', 'Neon', 'Sundown', 'Vice', 'Solstice', 'Orbit', 'Ritual', 'Cinder', 'Cove', 'Satin', 'Afterglow', 'Highball', 'Monarch'],
+      suffixes: ['Club', 'House', 'Studio', 'Social', 'Signal', 'Standard', 'Motel', 'Supply', 'Society', 'Press', 'Room', 'Collective', 'Dawn', 'Roost', 'Atelier', 'Parlor'],
+      verbs: ['steal', 'glow', 'linger', 'shimmer', 'stack', 'float', 'arrive', 'spark', 'savor', 'unfold', 'echo', 'flicker'],
+      adjectives: ['cinematic', 'lush', 'playful', 'sun-baked', 'elevated', 'magnetic', 'collectible', 'glossy', 'slow-burn', 'sleek'],
+      nouns: ['ritual', 'nightcap', 'weekend', 'check-in', 'afterparty', 'memory', 'souvenir', 'moment', 'heatwave', 'signal']
+    };
+
+    const sectorHooks = {
+      'Boutique Motel': ['keycard sleeves', 'lobby scent cards', 'pool towels with the monogram'],
+      'Cocktail Bar': ['foil menus', 'coasters that look like mini posters', 'a backbar sign people film on stories'],
+      'Creative Studio': ['proposal covers', 'leave-behind folders', 'presentation templates that punch above their weight'],
+      'Wellness Club': ['ritual cards', 'membership gifts', 'soft-touch packaging with a hidden phrase'],
+      'Apparel Capsule': ['woven labels', 'drop posters', 'thank-you cards that feel like collectibles'],
+      'Coffee Brand': ['bag stickers', 'cup sleeves', 'counter cards with a story baked in'],
+      'Cannabis Lounge': ['matchbooks', 'reservation cards', 'menu tabs that feel hotel-grade'],
+      'Festival Pop-Up': ['wayfinding posters', 'wristbands', 'merch walls with one unmistakable color cue'],
+      'Skincare Line': ['carton sides', 'bathroom shelf photography', 'discovery set packaging'],
+      'Design Market': ['booth headers', 'limited-edition totes', 'vendor badges that feel premium']
+    };
+
+    const typeTaglines = {
+      'Gallery Serif': 'Classic bones. Fresh mischief.',
+      'Swiss Casino': 'Clean lines. Loud confidence.',
+      'Soft Script + Sans': 'A little flirt, zero chaos.',
+      'Mono Deluxe': 'Precision that still knows how to party.',
+      'Resort Grotesk': 'Hospitality swagger in bold weights.',
+      'Editorial Contrast': 'Luxury with a flashbulb pulse.'
+    };
+
+    const reelsEl = document.getElementById('reels');
+    const historyEl = document.getElementById('history-list');
+    const paletteGrid = document.getElementById('palette-grid');
+    const voiceList = document.getElementById('voice-list');
+    const deliverablesList = document.getElementById('deliverables-list');
+    const launchList = document.getElementById('launch-list');
+    const cssPanel = document.getElementById('css-panel');
+    const previewCard = document.getElementById('preview-card');
+    const toast = document.getElementById('toast');
+
+    const state = {
+      indices: {},
+      locked: {},
+      history: []
+    };
+
+    const elements = {};
+
+    function randomIndex(max) {
+      return Math.floor(Math.random() * max);
+    }
+
+    function pick(arr) {
+      return arr[randomIndex(arr.length)];
+    }
+
+    function titleCase(value) {
+      return value.replace(/\b\w/g, (m) => m.toUpperCase());
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.remove('show'), 1600);
+    }
+
+    function makeBrandName(selection) {
+      const paletteName = selection.palette.label.split(' ')[0];
+      const sectorBase = selection.sector.label.split(' ')[0];
+      const vibeWord = selection.vibe.label.split(/[- ]/)[0];
+      const choices = [
+        `${pick(wordBanks.prefixes)} ${pick(wordBanks.suffixes)}`,
+        `${paletteName} ${pick(wordBanks.suffixes)}`,
+        `${vibeWord} ${sectorBase}`,
+        `${pick(wordBanks.prefixes)} ${sectorBase}`,
+        `${pick(wordBanks.prefixes)} ${pick(['Social','Studio','House','Club','Atelier','Parlor'])}`
+      ];
+      return titleCase(pick(choices).toLowerCase());
+    }
+
+    function makeTagline(selection, brandName) {
+      const adjective = pick(wordBanks.adjectives);
+      const noun = pick(wordBanks.nouns);
+      const verb = pick(wordBanks.verbs);
+      const templates = [
+        `${brandName} turns ${noun} into a ${adjective} experience worth photographing.`,
+        `Built to ${verb} between premium restraint and a little bad influence.`,
+        `A ${adjective} identity system for ${selection.sector.label.toLowerCase()} people remember after one glance.`,
+        `${selection.vibe.label} styling with a ${selection.energy.label.toLowerCase()} rollout baked in.`,
+        `Made for ${selection.sector.label.toLowerCase()} launches that feel collectible instead of disposable.`
+      ];
+      return pick(templates);
+    }
+
+    function makeKicker(selection) {
+      return `${selection.vibe.label} • ${selection.palette.label} • ${selection.energy.label}`;
+    }
+
+    function makeHook(selection) {
+      const hooks = sectorHooks[selection.sector.label] || ['a launch kit', 'social assets', 'small objects people keep'];
+      return `Lead with ${pick(hooks)} under a ${selection.energy.label.toLowerCase()} plan.`;
+    }
+
+    function makeTreatment(selection) {
+      const options = [
+        `${selection.signature.label} + ${selection.type.label.toLowerCase()}`,
+        `${selection.type.line}`,
+        `${selection.signature.label} wrapped around a bold hero wordmark`,
+        `Palette-led typography with ${selection.signature.label.toLowerCase()}`
+      ];
+      return pick(options);
+    }
+
+    function makeDeliverables(selection) {
+      const hooks = sectorHooks[selection.sector.label] || [];
+      return [
+        `Design a hero lockup for the ${selection.sector.label.toLowerCase()} front door and socials.`,
+        `Turn ${selection.signature.label.toLowerCase()} into a reusable system element.`,
+        `Mock up ${pick(hooks)} first so the concept feels physically real.`,
+        `Build a 3-slide launch deck around ${selection.energy.label.toLowerCase()}.`
+      ];
+    }
+
+    function makeLaunchScript(selection) {
+      return [
+        `Tease the ${selection.palette.label} colors before showing the full mark.`,
+        `Reveal with ${selection.energy.label.toLowerCase()} timing and one cinematic hero asset.`,
+        `Use ${selection.signature.label.toLowerCase()} as the recognizable thread across posts, print, and packaging.`,
+        `Keep the copy ${selection.vibe.label === 'Ceremony Minimal' ? 'quiet and assured' : 'sharp, confident, and slightly teasing'}.`
+      ];
+    }
+
+    function cssVars(selection) {
+      const colors = selection.palette.colors;
+      return [
+        ':root {',
+        `  --brand-1: ${colors[0]};`,
+        `  --brand-2: ${colors[1]};`,
+        `  --brand-3: ${colors[2]};`,
+        `  --brand-4: ${colors[3]};`,
+        `  --brand-5: ${colors[4]};`,
+        `  --brand-ink: ${selection.palette.ink};`,
+        `  --brand-surface: ${selection.palette.surface};`,
+        `  --brand-display: ${selection.type.heading};`,
+        `  --brand-body: ${selection.type.body};`,
+        '}'
+      ].join('\n');
+    }
+
+    function currentSelection() {
+      const selection = {};
+      for (const reel of reelsConfig) {
+        selection[reel.key] = reel.values[state.indices[reel.key]];
+      }
+      return selection;
+    }
+
+    function renderHistory() {
+      if (!state.history.length) {
+        historyEl.innerHTML = '<div class="history-pill"><strong>No jackpots yet</strong>Spin the floor a couple times and your favorite briefs stack here.</div>';
+        return;
+      }
+      historyEl.innerHTML = state.history.slice(0, 4).map(item => `
+        <div class="history-pill">
+          <strong>${item.name}</strong>
+          ${item.sector} · ${item.palette} · ${item.signature}
+        </div>
+      `).join('');
+    }
+
+    function render() {
+      const selection = currentSelection();
+      const brandName = makeBrandName(selection);
+      const tagline = makeTagline(selection, brandName);
+      const hook = makeHook(selection);
+      const treatment = makeTreatment(selection);
+      const vars = cssVars(selection);
+
+      document.documentElement.style.setProperty('--c1', selection.palette.colors[0]);
+      document.documentElement.style.setProperty('--c2', selection.palette.colors[1]);
+      document.documentElement.style.setProperty('--c3', selection.palette.colors[2]);
+      document.documentElement.style.setProperty('--c4', selection.palette.colors[3]);
+      document.documentElement.style.setProperty('--c5', selection.palette.colors[4]);
+      document.documentElement.style.setProperty('--ink', selection.palette.ink);
+      document.documentElement.style.setProperty('--surface', selection.palette.surface);
+      document.documentElement.style.setProperty('--glow', selection.palette.glow);
+      document.documentElement.style.setProperty('--display', selection.type.heading);
+      document.documentElement.style.setProperty('--body-font', selection.type.body);
+
+      document.getElementById('brand-name').textContent = brandName;
+      document.getElementById('brand-tagline').textContent = tagline;
+      document.getElementById('brand-kicker').textContent = makeKicker(selection);
+      document.getElementById('preview-hook').textContent = hook;
+      document.getElementById('preview-treatment').textContent = treatment;
+
+      document.getElementById('chip-sector').textContent = selection.sector.label;
+      document.getElementById('chip-vibe').textContent = selection.vibe.label;
+      document.getElementById('chip-energy').textContent = selection.energy.label;
+
+      document.getElementById('stat-sector').textContent = selection.sector.label;
+      document.getElementById('stat-palette').textContent = selection.palette.label;
+      document.getElementById('stat-signature').textContent = selection.signature.label;
+
+      document.getElementById('palette-name').textContent = selection.palette.label;
+      paletteGrid.innerHTML = selection.palette.colors.map(color => `
+        <div class="swatch">
+          <div class="swatch-color" style="background:${color}"></div>
+          <code>${color}</code>
+        </div>
+      `).join('');
+
+      document.getElementById('type-headline').textContent = typeTaglines[selection.type.label];
+      document.getElementById('type-body').textContent = selection.type.line;
+      voiceList.innerHTML = selection.type.voice.map(line => `<li>${line}</li>`).join('');
+      deliverablesList.innerHTML = makeDeliverables(selection).map(line => `<li>${line}</li>`).join('');
+      launchList.innerHTML = makeLaunchScript(selection).map(line => `<li>${line}</li>`).join('');
+      cssPanel.textContent = vars;
+
+      reelsConfig.forEach((reel) => {
+        const value = selection[reel.key];
+        elements[reel.key].value.textContent = value.label;
+        elements[reel.key].note.textContent = value.note || '';
+        elements[reel.key].lock.classList.toggle('active', !!state.locked[reel.key]);
+        elements[reel.key].lock.textContent = state.locked[reel.key] ? 'Held' : 'Hold';
+      });
+
+      state.history.unshift({
+        name: brandName,
+        sector: selection.sector.label,
+        palette: selection.palette.label,
+        signature: selection.signature.label
+      });
+      state.history = state.history.filter((item, idx, arr) => idx === arr.findIndex(other => other.name === item.name && other.palette === item.palette)).slice(0, 8);
+      renderHistory();
+    }
+
+    function toggleLock(key) {
+      state.locked[key] = !state.locked[key];
+      render();
+    }
+
+    function spinAll({ force = false } = {}) {
+      const spinPromises = reelsConfig.map((reel, index) => new Promise((resolve) => {
+        if (state.locked[reel.key] && !force) {
+          return resolve();
+        }
+        const target = elements[reel.key].value;
+        target.classList.add('spinning');
+        let ticks = 0;
+        const maxTicks = 8 + index * 3;
+        const timer = setInterval(() => {
+          const randomValue = reel.values[randomIndex(reel.values.length)];
+          target.textContent = randomValue.label;
+          ticks += 1;
+          if (ticks >= maxTicks) {
+            clearInterval(timer);
+            state.indices[reel.key] = randomIndex(reel.values.length);
+            target.classList.remove('spinning');
+            resolve();
+          }
+        }, 80);
+      }));
+
+      Promise.all(spinPromises).then(() => {
+        if (force) {
+          Object.keys(state.locked).forEach(key => { state.locked[key] = false; });
+        }
+        render();
+      });
+    }
+
+    function copyCss() {
+      navigator.clipboard.writeText(cssPanel.textContent).then(() => {
+        showToast('CSS variables copied');
+      }).catch(() => showToast('Clipboard blocked'));
+    }
+
+    function saveBrief() {
+      const selection = currentSelection();
+      const text = [
+        'Colorway Casino brief',
+        '====================',
+        `Sector: ${selection.sector.label}`,
+        `Mood: ${selection.vibe.label}`,
+        `Palette: ${selection.palette.label}`,
+        `Type: ${selection.type.label}`,
+        `Signature move: ${selection.signature.label}`,
+        `Launch energy: ${selection.energy.label}`,
+        '',
+        `Tagline: ${document.getElementById('brand-tagline').textContent}`,
+        `Launch hook: ${document.getElementById('preview-hook').textContent}`,
+        '',
+        'CSS vars',
+        '--------',
+        cssPanel.textContent
+      ].join('\n');
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'colorway-casino-brief.txt';
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast('Brief saved');
+    }
+
+    function downloadBoard() {
+      const selection = currentSelection();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1600;
+      canvas.height = 1200;
+      const ctx = canvas.getContext('2d');
+      const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      gradient.addColorStop(0, selection.palette.colors[0]);
+      gradient.addColorStop(0.4, selection.palette.colors[2]);
+      gradient.addColorStop(1, selection.palette.colors[4]);
+      ctx.fillStyle = '#09111f';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = gradient;
+      ctx.fillRect(56, 56, 1488, 1088);
+
+      ctx.fillStyle = 'rgba(9,17,31,0.28)';
+      roundRect(ctx, 92, 92, 1416, 1016, 38, true);
+      ctx.fillStyle = selection.palette.ink;
+      ctx.font = '700 30px Inter, system-ui, sans-serif';
+      ctx.fillText('COLORWAY CASINO', 136, 156);
+      ctx.font = '900 106px ' + selection.type.heading;
+      wrapText(ctx, document.getElementById('brand-name').textContent, 136, 310, 700, 102);
+      ctx.font = '500 34px ' + selection.type.body;
+      wrapText(ctx, document.getElementById('brand-tagline').textContent, 136, 430, 720, 48);
+
+      ctx.font = '700 24px Inter, system-ui, sans-serif';
+      const chips = [selection.sector.label, selection.vibe.label, selection.energy.label];
+      let chipX = 136;
+      chips.forEach((chip) => {
+        const width = ctx.measureText(chip).width + 42;
+        ctx.fillStyle = 'rgba(9,17,31,0.22)';
+        roundRect(ctx, chipX, 500, width, 46, 23, true);
+        ctx.fillStyle = selection.palette.ink;
+        ctx.fillText(chip, chipX + 20, 531);
+        chipX += width + 12;
+      });
+
+      ctx.fillStyle = 'rgba(9,17,31,0.3)';
+      roundRect(ctx, 920, 120, 490, 340, 34, true);
+      ctx.fillStyle = selection.palette.ink;
+      ctx.font = '700 26px Inter, system-ui, sans-serif';
+      ctx.fillText('Palette', 962, 168);
+      selection.palette.colors.forEach((color, idx) => {
+        ctx.fillStyle = color;
+        roundRect(ctx, 962 + (idx % 2) * 214, 198 + Math.floor(idx / 2) * 90, 174, 62, 22, true);
+        ctx.fillStyle = selection.palette.ink;
+        ctx.font = '600 18px ui-monospace, Menlo, monospace';
+        ctx.fillText(color, 980 + (idx % 2) * 214, 236 + Math.floor(idx / 2) * 90);
+      });
+
+      ctx.fillStyle = 'rgba(9,17,31,0.3)';
+      roundRect(ctx, 920, 490, 490, 246, 34, true);
+      ctx.fillStyle = selection.palette.ink;
+      ctx.font = '700 26px Inter, system-ui, sans-serif';
+      ctx.fillText('Build first', 962, 536);
+      ctx.font = '500 22px ' + selection.type.body;
+      makeDeliverables(selection).slice(0, 3).forEach((line, idx) => {
+        wrapText(ctx, `• ${line}`, 962, 582 + idx * 54, 398, 32);
+      });
+
+      ctx.fillStyle = 'rgba(9,17,31,0.3)';
+      roundRect(ctx, 136, 620, 700, 420, 34, true);
+      ctx.fillStyle = selection.palette.ink;
+      ctx.font = '700 26px Inter, system-ui, sans-serif';
+      ctx.fillText('Signature move', 176, 668);
+      ctx.font = '900 58px ' + selection.type.heading;
+      wrapText(ctx, selection.signature.label, 176, 760, 580, 64);
+      ctx.font = '500 24px ' + selection.type.body;
+      wrapText(ctx, selection.signature.note, 176, 884, 600, 36);
+
+      ctx.fillStyle = 'rgba(9,17,31,0.3)';
+      roundRect(ctx, 920, 776, 490, 264, 34, true);
+      ctx.fillStyle = selection.palette.ink;
+      ctx.font = '700 26px Inter, system-ui, sans-serif';
+      ctx.fillText('Launch hook', 962, 822);
+      ctx.font = '500 24px ' + selection.type.body;
+      wrapText(ctx, document.getElementById('preview-hook').textContent, 962, 878, 398, 34);
+      ctx.font = '600 18px ui-monospace, Menlo, monospace';
+      ctx.fillText(selection.type.label + ' / ' + selection.palette.label, 962, 996);
+
+      const url = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'colorway-casino-board.png';
+      link.click();
+      showToast('Board downloaded');
+    }
+
+    function roundRect(ctx, x, y, width, height, radius, fill) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + width, y, x + width, y + height, radius);
+      ctx.arcTo(x + width, y + height, x, y + height, radius);
+      ctx.arcTo(x, y + height, x, y, radius);
+      ctx.arcTo(x, y, x + width, y, radius);
+      ctx.closePath();
+      if (fill) ctx.fill();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      words.forEach((word) => {
+        const testLine = line + word + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          ctx.fillText(line, x, y);
+          line = word + ' ';
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      });
+      if (line) ctx.fillText(line, x, y);
+    }
+
+    function buildReels() {
+      reelsConfig.forEach((reel) => {
+        state.indices[reel.key] = randomIndex(reel.values.length);
+        state.locked[reel.key] = false;
+
+        const card = document.createElement('article');
+        card.className = 'reel';
+        card.innerHTML = `
+          <div class="reel-top">
+            <div class="reel-label">${reel.label}</div>
+            <button class="lock" type="button">Hold</button>
+          </div>
+          <div class="reel-window"><div class="reel-value">—</div></div>
+          <div class="reel-note">—</div>
+        `;
+
+        const lock = card.querySelector('.lock');
+        const value = card.querySelector('.reel-value');
+        const note = card.querySelector('.reel-note');
+
+        lock.addEventListener('click', () => toggleLock(reel.key));
+        value.addEventListener('click', () => {
+          if (state.locked[reel.key]) return;
+          state.indices[reel.key] = (state.indices[reel.key] + 1) % reel.values.length;
+          render();
+        });
+
+        elements[reel.key] = { lock, value, note };
+        reelsEl.appendChild(card);
+      });
+    }
+
+    document.getElementById('spin-btn').addEventListener('click', () => spinAll());
+    document.getElementById('surprise-btn').addEventListener('click', () => spinAll({ force: true }));
+    document.getElementById('copy-btn').addEventListener('click', copyCss);
+    document.getElementById('download-btn').addEventListener('click', downloadBoard);
+    document.getElementById('save-brief-link').addEventListener('click', (event) => {
+      event.preventDefault();
+      saveBrief();
+    });
+
+    buildReels();
+    render();
+  </script>
+</body>
+</html>
